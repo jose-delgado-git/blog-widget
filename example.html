@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemple Widget Chakra</title>
+</head>
+<body>
+  <h1>Ma Page Web</h1>
+  <p>Contenu de la page...</p>
+  
+  <!-- Conteneur du widget -->
+  <div id="chakra-widget-container"></div>
+  
+  <p>Suite du contenu...</p>
+  
+  <!-- Dépendances externes -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  
+  <!-- Widget -->
+  <script src="./dist/widget.js"></script>
+  
+  <!-- Initialisation -->
+  <script>
+    // Initialiser le widget quand le DOM est prêt
+    document.addEventListener('DOMContentLoaded', function() {
+      // Configuration du widget
+      const widgetConfig = {
+        containerId: 'chakra-widget-container',
+        title: 'Mon Widget Personnalisé',
+        showAnimation: true
+      };
+      
+      // Initialiser le widget
+      const widget = ChakraWidget.init(widgetConfig);
+      
+      // Exemple de mise à jour dynamique après 5 secondes
+      setTimeout(() => {
+        widget.update({
+          title: 'Titre Mis À Jour !',
+          showAnimation: true
+        });
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
